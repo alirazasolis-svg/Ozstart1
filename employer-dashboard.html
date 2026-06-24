@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard - OzStart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/employer-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🌏</span>
+                    <span class="logo-text">OzStart</span>
+                </a>
+                <span class="badge">Employer</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>My Jobs</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Candidates</span>
+                    <span class="nav-badge">12</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Interviews</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="company-info">
+                    <div class="company-avatar">K</div>
+                    <div>
+                        <p class="company-name">KPMG Australia</p>
+                        <p class="company-plan">Pro Plan</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search candidates, jobs, or analytics...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-ghost">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="btn btn-primary" onclick="showPostJobModal()">
+                        <i class="fas fa-plus"></i>
+                        Post a Job
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #E8F5E9; color: #2E7D32;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>2,847</h3>
+                        <p>Job Views (30 days)</p>
+                        <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 23%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #E3F2FD; color: #1565C0;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>156</h3>
+                        <p>Applications Received</p>
+                        <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 18%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FFF3E0; color: #E65100;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Interviews Scheduled</p>
+                        <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 31%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #FCE4EC; color: #C2185B;">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <p>Hires This Quarter</p>
+                        <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 14%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>Application Trends</h3>
+                        <select class="chart-filter">
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="applicationsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Candidate Sources</h3>
+                    </div>
+                    <div class="chart-body">
+                        <div class="source-list">
+                            <div class="source-item">
+                                <div class="source-bar">
+                                    <div class="source-fill" style="width: 45%; background: #6366F1;"></div>
+                                </div>
+                                <div class="source-info">
+                                    <span>OzStart Direct</span>
+                                    <span>45%</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-bar">
+                                    <div class="source-fill" style="width: 28%; background: #10B981;"></div>
+                                </div>
+                                <div class="source-info">
+                                    <span>LinkedIn</span>
+                                    <span>28%</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-bar">
+                                    <div class="source-fill" style="width: 15%; background: #F59E0B;"></div>
+                                </div>
+                                <div class="source-info">
+                                    <span>University Referrals</span>
+                                    <span>15%</span>
+                                </div>
+                            </div>
+                            <div class="source-item">
+                                <div class="source-bar">
+                                    <div class="source-fill" style="width: 12%; background: #EC4899;"></div>
+                                </div>
+                                <div class="source-info">
+                                    <span>Other</span>
+                                    <span>12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Jobs -->
+            <div class="section-card">
+                <div class="section-header-row">
+                    <h3>Active Job Postings</h3>
+                    <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="jobs-table">
+                    <div class="table-header">
+                        <span>Job Title</span>
+                        <span>Location</span>
+                        <span>Applications</span>
+                        <span>Status</span>
+                        <span>Actions</span>
+                    </div>
+                    <div class="table-row">
+                        <div class="job-title-cell">
+                            <div class="job-icon">💻</div>
+                            <div>
+                                <h4>Junior Software Engineer</h4>
+                                <p>Full-time · Sydney</p>
+                            </div>
+                        </div>
+                        <span class="location">Sydney, NSW</span>
+                        <span class="applications">
+                            <strong>67</strong> applicants
+                        </span>
+                        <span class="status active">Active</span>
+                        <div class="actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-pause"></i></button>
+                            <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="job-title-cell">
+                            <div class="job-icon">📊</div>
+                            <div>
+                                <h4>Graduate Data Analyst</h4>
+                                <p>Full-time · Melbourne</p>
+                            </div>
+                        </div>
+                        <span class="location">Melbourne, VIC</span>
+                        <span class="applications">
+                            <strong>45</strong> applicants
+                        </span>
+                        <span class="status active">Active</span>
+                        <div class="actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-pause"></i></button>
+                            <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="job-title-cell">
+                            <div class="job-icon">🎨</div>
+                            <div>
+                                <h4>UX Design Intern</h4>
+                                <p>Internship · Brisbane</p>
+                            </div>
+                        </div>
+                        <span class="location">Brisbane, QLD</span>
+                        <span class="applications">
+                            <strong>28</strong> applicants
+                        </span>
+                        <span class="status reviewing">Reviewing</span>
+                        <div class="actions">
+                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon"><i class="fas fa-play"></i></button>
+                            <button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Candidates -->
+            <div class="section-card">
+                <div class="section-header-row">
+                    <h3>Recent Applicants</h3>
+                    <div class="filter-tabs">
+                        <button class="tab active">All</button>
+                        <button class="tab">New</button>
+                        <button class="tab">Shortlisted</button>
+                        <button class="tab">Interviewed</button>
+                    </div>
+                </div>
+                <div class="candidates-grid">
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Candidate" class="candidate-photo">
+                            <div class="candidate-match">
+                                <span>95%</span>
+                                <small>Match</small>
+                            </div>
+                        </div>
+                        <h4>Sarah Chen</h4>
+                        <p class="candidate-role">Software Engineer</p>
+                        <p class="candidate-edu">UniMelb · Master of IT</p>
+                        <div class="candidate-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">React</span>
+                            <span class="tag">AWS</span>
+                        </div>
+                        <div class="candidate-visa">
+                            <i class="fas fa-passport"></i>
+                            <span>485 Visa · 2 years</span>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-primary btn-sm">View Profile</button>
+                            <button class="btn btn-ghost btn-sm"><i class="fas fa-envelope"></i></button>
+                        </div>
+                    </div>
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Candidate" class="candidate-photo">
+                            <div class="candidate-match">
+                                <span>92%</span>
+                                <small>Match</small>
+                            </div>
+                        </div>
+                        <h4>Raj Patel</h4>
+                        <p class="candidate-role">Data Analyst</p>
+                        <p class="candidate-edu">USyd · Master of Data Science</p>
+                        <div class="candidate-tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Tableau</span>
+                        </div>
+                        <div class="candidate-visa">
+                            <i class="fas fa-passport"></i>
+                            <span>Student Visa · 1 year</span>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-primary btn-sm">View Profile</button>
+                            <button class="btn btn-ghost btn-sm"><i class="fas fa-envelope"></i></button>
+                        </div>
+                    </div>
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Candidate" class="candidate-photo">
+                            <div class="candidate-match">
+                                <span>88%</span>
+                                <small>Match</small>
+                            </div>
+                        </div>
+                        <h4>Emily Wang</h4>
+                        <p class="candidate-role">UX Designer</p>
+                        <p class="candidate-edu">Monash · Bachelor of Design</p>
+                        <div class="candidate-tags">
+                            <span class="tag">Figma</span>
+                            <span class="tag">Adobe XD</span>
+                            <span class="tag">HTML/CSS</span>
+                        </div>
+                        <div class="candidate-visa">
+                            <i class="fas fa-passport"></i>
+                            <span>Citizen</span>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-primary btn-sm">View Profile</button>
+                            <button class="btn btn-ghost btn-sm"><i class="fas fa-envelope"></i></button>
+                        </div>
+                    </div>
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="Candidate" class="candidate-photo">
+                            <div class="candidate-match">
+                                <span>85%</span>
+                                <small>Match</small>
+                            </div>
+                        </div>
+                        <h4>James Kim</h4>
+                        <p class="candidate-role">Business Analyst</p>
+                        <p class="candidate-edu">UNSW · Master of Commerce</p>
+                        <div class="candidate-tags">
+                            <span class="tag">Excel</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">PowerBI</span>
+                        </div>
+                        <div class="candidate-visa">
+                            <i class="fas fa-passport"></i>
+                            <span>PR · Permanent</span>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-primary btn-sm">View Profile</button>
+                            <button class="btn btn-ghost btn-sm"><i class="fas fa-envelope"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diversity & Compliance -->
+            <div class="section-card compliance-card">
+                <div class="section-header-row">
+                    <h3><i class="fas fa-shield-alt"></i> Compliance & Diversity</h3>
+                </div>
+                <div class="compliance-grid">
+                    <div class="compliance-item">
+                        <div class="compliance-icon" style="background: #E8F5E9;">
+                            <i class="fas fa-check-circle" style="color: #2E7D32;"></i>
+                        </div>
+                        <div>
+                            <h4>Visa Verification</h4>
+                            <p>All candidates pre-verified via VEVO integration</p>
+                        </div>
+                    </div>
+                    <div class="compliance-item">
+                        <div class="compliance-icon" style="background: #E3F2FD;">
+                            <i class="fas fa-balance-scale" style="color: #1565C0;"></i>
+                        </div>
+                        <div>
+                            <h4>Fair Work Compliant</h4>
+                            <p>All job postings reviewed for award compliance</p>
+                        </div>
+                    </div>
+                    <div class="compliance-item">
+                        <div class="compliance-icon" style="background: #F3E5F5;">
+                            <i class="fas fa-globe" style="color: #7B1FA2;"></i>
+                        </div>
+                        <div>
+                            <h4>Diversity Score: 8.4/10</h4>
+                            <p>Above industry average for inclusive hiring</p>
+                        </div>
+                    </div>
+                    <div class="compliance-item">
+                        <div class="compliance-icon" style="background: #FFF3E0;">
+                            <i class="fas fa-graduation-cap" style="color: #E65100;"></i>
+                        </div>
+                        <div>
+                            <h4>Graduate Ready</h4>
+                            <p>78% of applicants have PY or internship experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div class="modal" id="postJobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Post a New Job</h2>
+                <button class="modal-close" onclick="closePostJobModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" placeholder="e.g., Junior Software Engineer">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <select>
+                            <option>Sydney, NSW</option>
+                            <option>Melbourne, VIC</option>
+                            <option>Brisbane, QLD</option>
+                            <option>Perth, WA</option>
+                            <option>Adelaide, SA</option>
+                            <option>Remote</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Job Type *</label>
+                        <select>
+                            <option>Full-time</option>
+                            <option>Part-time</option>
+                            <option>Contract</option>
+                            <option>Internship</option>
+                            <option>Casual</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Salary Range (AUD)</label>
+                    <div class="salary-range">
+                        <input type="number" placeholder="Min" value="65000">
+                        <span>—</span>
+                        <input type="number" placeholder="Max" value="85000">
+                        <span class="salary-period">/year</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Visa Requirements</label>
+                    <div class="visa-options">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" checked> Citizen/PR
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" checked> 485 Visa
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox"> Student Visa (limited hours)
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox"> Sponsorship Available
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Job Description *</label>
+                    <textarea rows="6" placeholder="Describe the role, responsibilities, and what you're looking for..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Required Skills</label>
+                    <input type="text" placeholder="e.g., Python, React, AWS (comma separated)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closePostJobModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitJob()">
+                    <i class="fas fa-paper-plane"></i> Post Job ($150)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/employer-dashboard.js"></script>
+</body>
+</html>

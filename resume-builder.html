@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder - OzStart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/resume-builder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌏</span>
+                <span class="logo-text">OzStart</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#career">Career</a></li>
+                <li><a href="index.html#community">Community</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-ghost">Log In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="resume-builder-page">
+        <div class="builder-container">
+            <!-- Left Panel: Form -->
+            <div class="builder-form">
+                <div class="builder-header">
+                    <span class="section-tag">AI-Powered</span>
+                    <h1>Australian Resume Builder</h1>
+                    <p>Transform your CV into an Australian-format resume that gets past ATS and lands interviews.</p>
+                </div>
+
+                <div class="form-steps">
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-step active" data-step="1">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-group">
+                            <label>Full Name (as on passport)</label>
+                            <input type="text" id="fullName" placeholder="e.g., Priya Sharma">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" placeholder="priya@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone (Australian format)</label>
+                                <input type="tel" id="phone" placeholder="04XX XXX XXX">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn Profile URL</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="form-group">
+                            <label>City, State</label>
+                            <select id="location">
+                                <option value="">Select location</option>
+                                <option value="Sydney, NSW">Sydney, NSW</option>
+                                <option value="Melbourne, VIC">Melbourne, VIC</option>
+                                <option value="Brisbane, QLD">Brisbane, QLD</option>
+                                <option value="Perth, WA">Perth, WA</option>
+                                <option value="Adelaide, SA">Adelaide, SA</option>
+                                <option value="Canberra, ACT">Canberra, ACT</option>
+                                <option value="Hobart, TAS">Hobart, TAS</option>
+                                <option value="Darwin, NT">Darwin, NT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Visa Status</label>
+                            <select id="visaStatus">
+                                <option value="">Select visa type</option>
+                                <option value="Student Visa (500)">Student Visa (500)</option>
+                                <option value="Graduate Visa (485)">Graduate Visa (485)</option>
+                                <option value="Permanent Resident">Permanent Resident</option>
+                                <option value="Citizen">Australian Citizen</option>
+                                <option value="Working Holiday (417/462)">Working Holiday (417/462)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Professional Summary -->
+                    <div class="form-step" data-step="2">
+                        <h3><i class="fas fa-file-alt"></i> Professional Summary</h3>
+                        <div class="form-group">
+                            <label>Target Job Title</label>
+                            <input type="text" id="targetJob" placeholder="e.g., Junior Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Summary</label>
+                            <textarea id="summary" rows="5" placeholder="Describe your background, key skills, and what you're looking for..."></textarea>
+                            <span class="hint">Tip: Focus on achievements, not just duties. Use Australian English (e.g., 'organisation' not 'organization')</span>
+                        </div>
+                        <div class="ai-suggest-box">
+                            <button class="btn btn-outline btn-full" onclick="generateSummary()">
+                                <i class="fas fa-magic"></i> AI Generate Summary
+                            </button>
+                            <p class="ai-note">Our AI will rewrite your summary using Australian workplace keywords and ATS-friendly language.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Experience -->
+                    <div class="form-step" data-step="3">
+                        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        <div id="experienceList">
+                            <div class="experience-item">
+                                <div class="form-group">
+                                    <label>Job Title</label>
+                                    <input type="text" class="job-title" placeholder="e.g., Software Developer Intern">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        <input type="text" class="company" placeholder="Company name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Location</label>
+                                        <input type="text" class="job-location" placeholder="City, Country">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Start Date</label>
+                                        <input type="month" class="start-date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="month" class="end-date">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" class="current-job"> Current position
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Key Achievements (use bullet points)</label>
+                                    <textarea class="achievements" rows="4" placeholder="• Developed a customer portal that reduced support tickets by 40%
+• Led a team of 3 junior developers on a mobile app project
+• Implemented CI/CD pipeline reducing deployment time by 60%"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-ghost btn-full" onclick="addExperience()">
+                            <i class="fas fa-plus"></i> Add Another Experience
+                        </button>
+                    </div>
+
+                    <!-- Step 4: Education -->
+                    <div class="form-step" data-step="4">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div class="form-group">
+                            <label>Degree</label>
+                            <input type="text" id="degree" placeholder="e.g., Master of Information Technology">
+                        </div>
+                        <div class="form-group">
+                            <label>University</label>
+                            <input type="text" id="university" placeholder="e.g., University of Melbourne">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Year</label>
+                                <input type="number" id="eduStart" placeholder="2024">
+                            </div>
+                            <div class="form-group">
+                                <label>End Year (or Expected)</label>
+                                <input type="number" id="eduEnd" placeholder="2026">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Key Subjects / Projects</label>
+                            <textarea id="subjects" rows="3" placeholder="e.g., Machine Learning, Cloud Computing, Capstone Project: AI Chatbot"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>WAM / GPA (Optional)</label>
+                            <input type="text" id="gpa" placeholder="e.g., WAM 78 / GPA 3.7">
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Skills -->
+                    <div class="form-step" data-step="5">
+                        <h3><i class="fas fa-tools"></i> Skills & Certifications</h3>
+                        <div class="form-group">
+                            <label>Technical Skills (comma separated)</label>
+                            <textarea id="techSkills" rows="3" placeholder="Python, JavaScript, React, AWS, SQL, Docker, Kubernetes..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Soft Skills (comma separated)</label>
+                            <textarea id="softSkills" rows="2" placeholder="Communication, Teamwork, Problem-solving, Leadership..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Certifications</label>
+                            <textarea id="certifications" rows="3" placeholder="AWS Certified Solutions Architect (2025)
+Google Data Analytics Certificate (2024)
+Scrum Master Certification"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Languages</label>
+                            <div class="language-inputs">
+                                <div class="language-row">
+                                    <input type="text" placeholder="English" class="lang-name">
+                                    <select class="lang-level">
+                                        <option>Native</option>
+                                        <option>Fluent</option>
+                                        <option>Professional</option>
+                                        <option>Conversational</option>
+                                        <option>Basic</option>
+                                    </select>
+                                </div>
+                                <div class="language-row">
+                                    <input type="text" placeholder="Mandarin" class="lang-name">
+                                    <select class="lang-level">
+                                        <option>Native</option>
+                                        <option>Fluent</option>
+                                        <option>Professional</option>
+                                        <option>Conversational</option>
+                                        <option>Basic</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-navigation">
+                    <button class="btn btn-ghost" id="prevBtn" onclick="changeStep(-1)">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <div class="step-indicators">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                    <button class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Live Preview -->
+            <div class="builder-preview">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                    <div class="preview-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="downloadPDF()">
+                            <i class="fas fa-download"></i> PDF
+                        </button>
+                        <button class="btn btn-sm btn-ghost" onclick="downloadDOCX()">
+                            <i class="fas fa-file-word"></i> Word
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-container">
+                    <div class="resume-preview" id="resumePreview">
+                        <div class="resume-header">
+                            <h1 id="previewName">Your Name</h1>
+                            <div class="resume-contact">
+                                <span id="previewEmail">email@example.com</span>
+                                <span class="separator">|</span>
+                                <span id="previewPhone">04XX XXX XXX</span>
+                                <span class="separator">|</span>
+                                <span id="previewLocation">Sydney, NSW</span>
+                                <span class="separator">|</span>
+                                <span id="previewLinkedin">linkedin.com/in/profile</span>
+                            </div>
+                            <div class="visa-badge" id="previewVisa">
+                                <i class="fas fa-passport"></i> Student Visa (500) — Full Working Rights
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>PROFESSIONAL SUMMARY</h2>
+                            <p id="previewSummary">Your professional summary will appear here. Focus on your key achievements, skills, and career goals relevant to the Australian job market.</p>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>TECHNICAL SKILLS</h2>
+                            <div class="skills-grid" id="previewSkills">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">AWS</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">Docker</span>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>PROFESSIONAL EXPERIENCE</h2>
+                            <div class="experience-preview" id="previewExperience">
+                                <div class="job-entry">
+                                    <div class="job-header">
+                                        <h3>Software Developer Intern</h3>
+                                        <span class="job-date">Jan 2025 — Present</span>
+                                    </div>
+                                    <p class="job-company">Tech Company | Melbourne, Australia</p>
+                                    <ul>
+                                        <li>Developed a customer portal that reduced support tickets by 40%</li>
+                                        <li>Led a team of 3 junior developers on a mobile app project</li>
+                                        <li>Implemented CI/CD pipeline reducing deployment time by 60%</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>EDUCATION</h2>
+                            <div class="education-preview" id="previewEducation">
+                                <h3>Master of Information Technology</h3>
+                                <p>University of Melbourne | 2024 — 2026</p>
+                                <p class="edu-details">WAM: 78 | Key Subjects: Machine Learning, Cloud Computing, AI</p>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h2>CERTIFICATIONS</h2>
+                            <ul id="previewCertifications">
+                                <li>AWS Certified Solutions Architect (2025)</li>
+                                <li>Google Data Analytics Certificate (2024)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="ats-score">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="score-bg" cx="50" cy="50" r="40"/>
+                            <circle class="score-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="50"/>
+                        </svg>
+                        <div class="score-text">80</div>
+                    </div>
+                    <div class="score-details">
+                        <h4>ATS Score</h4>
+                        <p>Your resume is 80% optimized for Australian ATS systems</p>
+                        <div class="score-tips">
+                            <span class="tip"><i class="fas fa-check"></i> Keywords match</span>
+                            <span class="tip"><i class="fas fa-check"></i> Format clean</span>
+                            <span class="tip warning"><i class="fas fa-exclamation"></i> Add more metrics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/resume-builder.js"></script>
+</body>
+</html>

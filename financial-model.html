@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Model - OzStart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/financial-model.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌏</span>
+                <span class="logo-text">OzStart</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#career">Career</a></li>
+                <li><a href="#" class="active">Financial Model</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="financial-page">
+        <div class="container">
+            <div class="page-header">
+                <span class="section-tag">Business Plan</span>
+                <h1>OzStart Financial Model</h1>
+                <p>5-year projections, revenue streams, and unit economics for the OzStart platform.</p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="metrics-banner">
+                <div class="metric-item">
+                    <span class="metric-label">Year 1 Revenue</span>
+                    <span class="metric-value">$1.01M</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Year 5 Revenue</span>
+                    <span class="metric-value">$8.4M</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">LTV:CAC Ratio</span>
+                    <span class="metric-value">7.2:1</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Break-even</span>
+                    <span class="metric-value">Month 14</span>
+                </div>
+            </div>
+
+            <!-- Revenue Chart -->
+            <div class="chart-section">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Revenue Growth (5-Year Projection)</h3>
+                        <div class="chart-legend">
+                            <span><span class="legend-dot" style="background:#6366F1"></span> Total Revenue</span>
+                            <span><span class="legend-dot" style="background:#10B981"></span> Net Profit</span>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="revenueChart" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue Streams -->
+            <div class="streams-section">
+                <h2>Revenue Streams Breakdown</h2>
+                <div class="streams-grid">
+                    <div class="stream-card">
+                        <div class="stream-header">
+                            <div class="stream-icon" style="background:#E8F5E9;"><i class="fas fa-university" style="color:#2E7D32"></i></div>
+                            <div class="stream-info">
+                                <h4>Bank Account Activations</h4>
+                                <p class="stream-desc">Commission per activated pre-opened account</p>
+                            </div>
+                        </div>
+                        <div class="stream-metrics">
+                            <div class="stream-metric">
+                                <span class="metric-num">$100</span>
+                                <span class="metric-label">per activation</span>
+                            </div>
+                            <div class="stream-metric">
+                                <span class="metric-num">60%</span>
+                                <span class="metric-label">conversion rate</span>
+                            </div>
+                        </div>
+                        <div class="stream-revenue">
+                            <div class="revenue-row">
+                                <span>Year 1</span>
+                                <span class="revenue-bar"><span style="width:15%"></span></span>
+                                <span>$360K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 3</span>
+                                <span class="revenue-bar"><span style="width:45%"></span></span>
+                                <span>$1.08M</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 5</span>
+                                <span class="revenue-bar"><span style="width:100%"></span></span>
+                                <span>$2.4M</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stream-card">
+                        <div class="stream-header">
+                            <div class="stream-icon" style="background:#E3F2FD;"><i class="fas fa-heartbeat" style="color:#1565C0"></i></div>
+                            <div class="stream-info">
+                                <h4>OSHC Insurance Broker</h4>
+                                <p class="stream-desc">Commission from health insurance providers</p>
+                            </div>
+                        </div>
+                        <div class="stream-metrics">
+                            <div class="stream-metric">
+                                <span class="metric-num">$50</span>
+                                <span class="metric-label">per policy</span>
+                            </div>
+                            <div class="stream-metric">
+                                <span class="metric-num">200</span>
+                                <span class="metric-label">policies/mo</span>
+                            </div>
+                        </div>
+                        <div class="stream-revenue">
+                            <div class="revenue-row">
+                                <span>Year 1</span>
+                                <span class="revenue-bar"><span style="width:20%"></span></span>
+                                <span>$120K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 3</span>
+                                <span class="revenue-bar"><span style="width:50%"></span></span>
+                                <span>$300K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 5</span>
+                                <span class="revenue-bar"><span style="width:100%"></span></span>
+                                <span>$600K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stream-card">
+                        <div class="stream-header">
+                            <div class="stream-icon" style="background:#FCE4EC;"><i class="fas fa-briefcase" style="color:#C2185B"></i></div>
+                            <div class="stream-info">
+                                <h4>Job Board & Employer</h4>
+                                <p class="stream-desc">Job posting fees + employer subscriptions</p>
+                            </div>
+                        </div>
+                        <div class="stream-metrics">
+                            <div class="stream-metric">
+                                <span class="metric-num">$150</span>
+                                <span class="metric-label">per job post</span>
+                            </div>
+                            <div class="stream-metric">
+                                <span class="metric-num">$500</span>
+                                <span class="metric-label">mo subscription</span>
+                            </div>
+                        </div>
+                        <div class="stream-revenue">
+                            <div class="revenue-row">
+                                <span>Year 1</span>
+                                <span class="revenue-bar"><span style="width:10%"></span></span>
+                                <span>$90K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 3</span>
+                                <span class="revenue-bar"><span style="width:40%"></span></span>
+                                <span>$360K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 5</span>
+                                <span class="revenue-bar"><span style="width:100%"></span></span>
+                                <span>$900K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stream-card">
+                        <div class="stream-header">
+                            <div class="stream-icon" style="background:#F3E5F5;"><i class="fas fa-crown" style="color:#7B1FA2"></i></div>
+                            <div class="stream-info">
+                                <h4>Premium Subscriptions</h4>
+                                <p class="stream-desc">Pro & Career Accelerator monthly plans</p>
+                            </div>
+                        </div>
+                        <div class="stream-metrics">
+                            <div class="stream-metric">
+                                <span class="metric-num">$9.99</span>
+                                <span class="metric-label">Pro / month</span>
+                            </div>
+                            <div class="stream-metric">
+                                <span class="metric-num">$29.99</span>
+                                <span class="metric-label">Accelerator / mo</span>
+                            </div>
+                        </div>
+                        <div class="stream-revenue">
+                            <div class="revenue-row">
+                                <span>Year 1</span>
+                                <span class="revenue-bar"><span style="width:12%"></span></span>
+                                <span>$60K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 3</span>
+                                <span class="revenue-bar"><span style="width:45%"></span></span>
+                                <span>$225K</span>
+                            </div>
+                            <div class="revenue-row">
+                                <span>Year 5</span>
+                                <span class="revenue-bar"><span style="width:100%"></span></span>
+                                <span>$500K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed P&L Table -->
+            <div class="pnl-section">
+                <h2>Profit & Loss Statement (5-Year)</h2>
+                <div class="pnl-table-wrapper">
+                    <table class="pnl-table">
+                        <thead>
+                            <tr>
+                                <th>Line Item</th>
+                                <th>Year 1</th>
+                                <th>Year 2</th>
+                                <th>Year 3</th>
+                                <th>Year 4</th>
+                                <th>Year 5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="section-header-row">
+                                <td colspan="6"><strong>REVENUE</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Bank Account Commissions</td>
+                                <td>$360,000</td>
+                                <td>$720,000</td>
+                                <td>$1,080,000</td>
+                                <td>$1,620,000</td>
+                                <td>$2,400,000</td>
+                            </tr>
+                            <tr>
+                                <td>OSHC Insurance Broker</td>
+                                <td>$120,000</td>
+                                <td>$180,000</td>
+                                <td>$300,000</td>
+                                <td>$420,000</td>
+                                <td>$600,000</td>
+                            </tr>
+                            <tr>
+                                <td>SIM Card Activations</td>
+                                <td>$120,000</td>
+                                <td>$150,000</td>
+                                <td>$180,000</td>
+                                <td>$210,000</td>
+                                <td>$240,000</td>
+                            </tr>
+                            <tr>
+                                <td>Temporary Accommodation</td>
+                                <td>$54,000</td>
+                                <td>$72,000</td>
+                                <td>$90,000</td>
+                                <td>$108,000</td>
+                                <td>$120,000</td>
+                            </tr>
+                            <tr>
+                                <td>Tax Return Filings</td>
+                                <td>$42,000</td>
+                                <td>$84,000</td>
+                                <td>$126,000</td>
+                                <td>$168,000</td>
+                                <td>$210,000</td>
+                            </tr>
+                            <tr>
+                                <td>Professional Year Referrals</td>
+                                <td>$48,000</td>
+                                <td>$96,000</td>
+                                <td>$144,000</td>
+                                <td>$192,000</td>
+                                <td>$240,000</td>
+                            </tr>
+                            <tr>
+                                <td>Job Board (Employer Posts)</td>
+                                <td>$90,000</td>
+                                <td>$180,000</td>
+                                <td>$360,000</td>
+                                <td>$600,000</td>
+                                <td>$900,000</td>
+                            </tr>
+                            <tr>
+                                <td>Premium Subscriptions</td>
+                                <td>$60,000</td>
+                                <td>$120,000</td>
+                                <td>$225,000</td>
+                                <td>$350,000</td>
+                                <td>$500,000</td>
+                            </tr>
+                            <tr>
+                                <td>University White-Label</td>
+                                <td>$120,000</td>
+                                <td>$240,000</td>
+                                <td>$360,000</td>
+                                <td>$480,000</td>
+                                <td>$600,000</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total Revenue</strong></td>
+                                <td><strong>$1,014,000</strong></td>
+                                <td><strong>$1,842,000</strong></td>
+                                <td><strong>$2,865,000</strong></td>
+                                <td><strong>$4,148,000</strong></td>
+                                <td><strong>$5,810,000</strong></td>
+                            </tr>
+                            <tr class="section-header-row">
+                                <td colspan="6"><strong>COSTS</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Development Team (5 FTE)</td>
+                                <td>$450,000</td>
+                                <td>$540,000</td>
+                                <td>$630,000</td>
+                                <td>$720,000</td>
+                                <td>$810,000</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing & Acquisition</td>
+                                <td>$200,000</td>
+                                <td>$280,000</td>
+                                <td>$400,000</td>
+                                <td>$550,000</td>
+                                <td>$700,000</td>
+                            </tr>
+                            <tr>
+                                <td>Partnership & Operations</td>
+                                <td>$120,000</td>
+                                <td>$150,000</td>
+                                <td>$200,000</td>
+                                <td>$250,000</td>
+                                <td>$300,000</td>
+                            </tr>
+                            <tr>
+                                <td>Cloud & Infrastructure</td>
+                                <td>$60,000</td>
+                                <td>$90,000</td>
+                                <td>$130,000</td>
+                                <td>$180,000</td>
+                                <td>$240,000</td>
+                            </tr>
+                            <tr>
+                                <td>Legal & Compliance</td>
+                                <td>$80,000</td>
+                                <td>$100,000</td>
+                                <td>$120,000</td>
+                                <td>$140,000</td>
+                                <td>$160,000</td>
+                            </tr>
+                            <tr>
+                                <td>Customer Support</td>
+                                <td>$100,000</td>
+                                <td>$140,000</td>
+                                <td>$200,000</td>
+                                <td>$280,000</td>
+                                <td>$360,000</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total Costs</strong></td>
+                                <td><strong>$1,010,000</strong></td>
+                                <td><strong>$1,300,000</strong></td>
+                                <td><strong>$1,680,000</strong></td>
+                                <td><strong>$2,120,000</strong></td>
+                                <td><strong>$2,570,000</strong></td>
+                            </tr>
+                            <tr class="profit-row">
+                                <td><strong>Net Profit / (Loss)</strong></td>
+                                <td><strong class="positive">$4,000</strong></td>
+                                <td><strong class="positive">$542,000</strong></td>
+                                <td><strong class="positive">$1,185,000</strong></td>
+                                <td><strong class="positive">$2,028,000</strong></td>
+                                <td><strong class="positive">$3,240,000</strong></td>
+                            </tr>
+                            <tr class="margin-row">
+                                <td><strong>Net Margin</strong></td>
+                                <td><strong>0.4%</strong></td>
+                                <td><strong>29.4%</strong></td>
+                                <td><strong>41.4%</strong></td>
+                                <td><strong>48.9%</strong></td>
+                                <td><strong>55.8%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Unit Economics -->
+            <div class="unit-economics">
+                <h2>Unit Economics</h2>
+                <div class="economics-grid">
+                    <div class="economics-card">
+                        <div class="economics-icon">💰</div>
+                        <h4>Customer Acquisition Cost</h4>
+                        <div class="economics-value">$25</div>
+                        <p>Blended CAC across all channels (organic + paid)</p>
+                        <div class="economics-breakdown">
+                            <span>Organic: $8</span>
+                            <span>Paid Social: $35</span>
+                            <span>Uni Partnerships: $15</span>
+                        </div>
+                    </div>
+                    <div class="economics-card">
+                        <div class="economics-icon">📈</div>
+                        <h4>Lifetime Value</h4>
+                        <div class="economics-value">$180</div>
+                        <p>Average revenue per student over 18-month lifecycle</p>
+                        <div class="economics-breakdown">
+                            <span>Bank: $100</span>
+                            <span>Insurance: $50</span>
+                            <span>Premium: $30</span>
+                        </div>
+                    </div>
+                    <div class="economics-card">
+                        <div class="economics-icon">⚖️</div>
+                        <h4>LTV:CAC Ratio</h4>
+                        <div class="economics-value">7.2:1</div>
+                        <p>Healthy ratio indicating strong unit economics</p>
+                        <div class="economics-breakdown">
+                            <span>Target: >3:1</span>
+                            <span>Industry avg: 3.5:1</span>
+                            <span>Our advantage: 2x</span>
+                        </div>
+                    </div>
+                    <div class="economics-card">
+                        <div class="economics-icon">⏱️</div>
+                        <h4>Payback Period</h4>
+                        <div class="economics-value">1.5 months</div>
+                        <p>Time to recover CAC from first transaction</p>
+                        <div class="economics-breakdown">
+                            <span>Bank activation: instant</span>
+                            <span>Insurance: 2 weeks</span>
+                            <span>Subscription: ongoing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Assumptions -->
+            <div class="assumptions-section">
+                <h2>Key Growth Assumptions</h2>
+                <div class="assumptions-grid">
+                    <div class="assumption-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Student Volume</h4>
+                        <p>Year 1: 500 students/month → Year 5: 3,000 students/month</p>
+                        <div class="assumption-bar"><span style="width:20%"></span></div>
+                    </div>
+                    <div class="assumption-card">
+                        <i class="fas fa-percentage"></i>
+                        <h4>Conversion Rate</h4>
+                        <p>Bank pre-app → activation: 60% (industry-leading)</p>
+                        <div class="assumption-bar"><span style="width:60%"></span></div>
+                    </div>
+                    <div class="assumption-card">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Partner Commissions</h4>
+                        <p>Bank: $75-150 | Insurance: $30-100 | Telco: $20-50</p>
+                        <div class="assumption-bar"><span style="width:75%"></span></div>
+                    </div>
+                    <div class="assumption-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Churn Rate</h4>
+                        <p>85% after graduation (natural lifecycle, not dissatisfaction)</p>
+                        <div class="assumption-bar"><span style="width:85%"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Revenue Chart
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+                datasets: [{
+                    label: 'Total Revenue',
+                    data: [1014, 1842, 2865, 4148, 5810],
+                    backgroundColor: '#6366F1',
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }, {
+                    label: 'Net Profit',
+                    data: [4, 542, 1185, 2028, 3240],
+                    backgroundColor: '#10B981',
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return '$' + context.raw.toLocaleString() + 'K';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value + 'K';
+                            },
+                            font: { family: 'Inter', size: 12 }
+                        },
+                        grid: { color: '#F3F4F6' }
+                    },
+                    x: {
+                        ticks: { font: { family: 'Inter', size: 13, weight: '600' } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
